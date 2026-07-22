@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 10%;
+    --foreground: 45 20% 90%;
+
+    --card: 220 15% 15%;
+    --card-foreground: 45 20% 90%;
+
+    --popover: 220 15% 15%;
+    --popover-foreground: 45 20% 90%;
+
+    --primary: 45 80% 55%;
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 200 60% 45%;
+    --secondary-foreground: 45 20% 95%;
+
+    --muted: 220 15% 20%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 150 50% 45%;
+    --accent-foreground: 220 20% 10%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 45 20% 95%;
+
+    --border: 220 15% 25%;
+    --input: 220 15% 25%;
+    --ring: 45 80% 55%;
+
+    --radius: 0.5rem;
+
+    /* Game specific colors */
+    --road: 220 10% 20%;
+    --road-marking: 45 10% 70%;
+    --grass: 120 40% 25%;
+    --building: 25 30% 35%;
+    --building-window: 45 60% 70%;
+    --bus-stop: 45 80% 55%;
+    --traffic-red: 0 70% 50%;
+    --traffic-green: 140 70% 45%;
+    --traffic-yellow: 45 90% 55%;
+    --player: 280 70% 60%;
+    --npc: 200 50% 60%;
+    --car: 15 70% 50%;
+    --bike: 320 60% 55%;
+    --bus-body: 200 70% 45%;
+    --overcrowded: 0 70% 50%;
+    --normal-capacity: 140 70% 45%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 45 20% 90%;
+
+    --card: 220 15% 15%;
+    --card-foreground: 45 20% 90%;
+
+    --popover: 220 15% 15%;
+    --popover-foreground: 45 20% 90%;
+
+    --primary: 45 80% 55%;
+    --primary-foreground: 220 20% 10%;
+
+    --secondary: 200 60% 45%;
+    --secondary-foreground: 45 20% 95%;
+
+    --muted: 220 15% 20%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 150 50% 45%;
+    --accent-foreground: 220 20% 10%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 45 20% 95%;
+
+    --border: 220 15% 25%;
+    --input: 220 15% 25%;
+    --ring: 45 80% 55%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Game canvas styles */
+.game-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% { filter: drop-shadow(0 0 4px currentColor); }
+  50% { filter: drop-shadow(0 0 8px currentColor); }
+}
+
+@keyframes vehicle-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-vehicle-idle {
+  animation: vehicle-idle 1s ease-in-out infinite;
+}
